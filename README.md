@@ -14,6 +14,12 @@ WidgetHub 是一套免费开源的 Mac 桌面组件，用一个开关管理。�
 2. 打开 dmg，把 WidgetHub 拖进“应用程序”，再从“应用程序”里打开。
 3. 安装包目前没有 Apple 开发者签名和公证。第一次打开如果被 macOS 拦住，请到“系统设置 > 隐私与安全性”里点“仍要打开”。
 
+| 文件 | 大小 | SHA-256 |
+|---|---|---|
+| [WidgetHub-3.5.6.dmg](https://github.com/bransoninbrazil/widgethub/releases/download/v3.5.6/WidgetHub-3.5.6.dmg) | 5,001,869 字节 | `a7b1abd3dad6d1733e7283bd1156f7e0ec0156d646ebbf6b0fa80add0ed2ef18` |
+
+下载 dmg 就够了，7 个组件都在里面。Releases 里的 `.zip` 是单个组件的文件，一般不用下载。
+
 也可以[从源码编译](docs/DEVELOPMENT.md)。
 
 ## 自带的组件
