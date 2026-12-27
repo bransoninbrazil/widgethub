@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use or write about this software, please cite it as below."
+type: software
+title: "WidgetHub"
+abstract: "WidgetHub is a free, open-source (AGPL-3.0) set of seven desktop widgets for Mac, managed from one on-screen switch. It requires macOS 26 or later on Apple silicon."
+authors:
+  - name: "gitmefive"
+version: "3.5.6"
+license: AGPL-3.0
+repository-code: "https://github.com/bransoninbrazil/widgethub"
+keywords:
+  - "macos"
+  - "swift"
+  - "swiftui"
+  - "desktop-widgets"
+  - "ai-usage"
+  - "world-clock"
+  - "menu-bar"

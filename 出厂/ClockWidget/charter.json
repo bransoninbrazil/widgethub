@@ -1,0 +1,31 @@
+{
+  "charter": "1.2.2",
+  "app": {
+    "id": "local.clockwidget",
+    "name": "世界时钟",
+    "version": "3.5.6"
+  },
+  "channel": "gitmefive",
+  "roles": {
+    "original_author": {
+      "name": "gitmefive"
+    },
+    "cd_developer": {
+      "name": "gitmefive"
+    },
+    "modified_by": []
+  },
+  "copyright": "© 2026 gitmefive",
+  "distributor": "gitmefive",
+  "access": "free",
+  "open_source": true,
+  "openness": "open",
+  "license": {
+    "spdx": "AGPL-3.0"
+  },
+  "source_url": "https://github.com/bransoninbrazil/widgethub",
+  "upstream": null,
+  "modifications": [],
+  "legal": {},
+  "third_party": []
+}

@@ -1,0 +1,598 @@
+// 由 城市库/生成.mjs 生成，不要手改。来源：IANA 时区库、Unicode CLDR（© Unicode, Inc.，Unicode License v3）、Wikidata（CC0）
+// 顶格是国家和地区：名称|搜索词。空一格是它的城市：名称|时区|搜索词
+let cityData = """
+中国|zhongguo zg china 大陆 prc dalu
+ 北京|Asia/Shanghai|beijing bj 上海 广州 深圳 杭州 成都 重庆 天津 武汉 南京 西安 苏州 厦门 青岛 长沙 郑州 福州 昆明 沈阳 哈尔滨 乌鲁木齐 拉萨 shanghai guangzhou shenzhen hangzhou chengdu chongqing tianjin wuhan nanjing xian suzhou xiamen qingdao changsha zhengzhou fuzhou kunming shenyang haerbin wulumuqi lasa
+中国香港|zhongguoxianggang zgxg hongkongsarchina 香港 hk xianggang
+ 香港|Asia/Hong_Kong|xianggang xg hongkong
+中国台湾|zhongguotaiwan zgtw taiwan 台湾
+ 台北|Asia/Taipei|taibei tb taipei
+中国澳门|zhongguoaomen zgam macaosarchina 澳门 macao aomen
+ 澳门|Asia/Macau|aomen am macau
+日本|riben rb japan
+ 东京|Asia/Tokyo|dongjing dj tokyo
+ 大阪|Asia/Tokyo|daban db osaka
+韩国|hanguo hg southkorea 南韩 korea nanhan
+ 首尔|Asia/Seoul|shouer se seoul
+新加坡|xinjiapo xjp singapore
+ 新加坡|Asia/Singapore|xinjiapo xjp singapore
+美国|meiguo mg unitedstates usa america
+ 纽约|America/New_York|niuyue ny newyork
+ 洛杉矶|America/Los_Angeles|luoshanji lsj losangeles
+ 芝加哥|America/Chicago|zhijiage zjg chicago
+ 旧金山|America/Los_Angeles|jiujinshan jjs sanfrancisco
+ 硅谷|America/Los_Angeles|guigu gg siliconvalley
+ 西雅图|America/Los_Angeles|xiyatu xyt seattle
+ 拉斯维加斯|America/Los_Angeles|lasiweijiasi lswjs lasvegas
+ 休斯敦|America/Chicago|xiusidun xsd houston
+ 达拉斯|America/Chicago|dalasi dls dallas
+ 迈阿密|America/New_York|maiami mam miami
+ 波士顿|America/New_York|boshidun bsd boston
+ 檀香山|Pacific/Honolulu|tanxiangshan txs honolulu hawaii 夏威夷 火奴鲁鲁 xiaweiyi huonululu
+ 安克雷奇|America/Anchorage|ankeleiqi aklq anchorage alaska 阿拉斯加 alasijia
+ 凤凰城|America/Phoenix|fenghuangcheng fhc phoenix
+ 华盛顿|America/New_York|huashengdun hsd washington
+ 丹佛|America/Denver|danfo df denver
+ 埃达克|America/Adak|aidake adk adak
+英国|yingguo yg unitedkingdom 英格兰 苏格兰 威尔士 北爱尔兰 uk britain england scotland wales yinggelan sugelan weiershi beiaierlan
+ 伦敦|Europe/London|lundun ld london
+ 曼彻斯特|Europe/London|manchesite mcst manchester
+ 爱丁堡|Europe/London|aidingbao adb edinburgh
+法国|faguo fg france
+ 巴黎|Europe/Paris|bali bl paris
+ 里昂|Europe/Paris|liang la lyon
+德国|deguo dg germany deutschland
+ 柏林|Europe/Berlin|bolin bl berlin
+ 慕尼黑|Europe/Berlin|munihei mnh munich
+ 法兰克福|Europe/Berlin|falankefu flkf frankfurt
+ 汉堡|Europe/Berlin|hanbao hb hamburg
+巴西|baxi bx brazil brasil
+ 圣保罗|America/Sao_Paulo|shengbaoluo sbl saopaulo
+ 里约热内卢|America/Sao_Paulo|liyuereneilu lyrnl riodejaneiro
+ 玛瑙斯|America/Manaus|manaosi mns manaus
+ 巴西利亚|America/Sao_Paulo|baxiliya bxly brasilia
+ 洛罗尼亚|America/Noronha|luoluoniya llny fernandodenoronha
+ 依伦尼贝|America/Eirunepe|yilunnibei ylnb eirunepe
+阿联酋|alianqiu alq unitedarabemirates uae 阿拉伯联合酋长国 alabolianheqiuzhangguo
+ 阿布扎比|Asia/Dubai|abuzhabi abzb abudhabi
+ 迪拜|Asia/Dubai|dibai db dubai
+澳大利亚|aodaliya adly australia 澳洲 aozhou
+ 悉尼|Australia/Sydney|xini xn sydney
+ 墨尔本|Australia/Melbourne|moerben meb melbourne
+ 布里斯班|Australia/Brisbane|bulisiban blsb brisbane
+ 堪培拉|Australia/Sydney|kanpeila kpl canberra
+ 豪勋爵岛|Australia/Lord_Howe|haoxunjuedao hxjd lordhoweisland
+ 布罗肯希尔|Australia/Broken_Hill|buluokenxier blkxe brokenhill
+ 达尔文|Australia/Darwin|daerwen dew darwin
+ 珀斯|Australia/Perth|posi ps perth
+ 尤克拉|Australia/Eucla|youkela ykl eucla
+加拿大|jianada jnd canada
+ 多伦多|America/Toronto|duolunduo dld toronto
+ 蒙特利尔|America/Toronto|mengtelier mtle montreal
+ 温哥华|America/Vancouver|wengehua wgh vancouver
+ 卡尔加里|America/Edmonton|kaerjiali kejl calgary
+ 渥太华|America/Toronto|wotaihua wth ottawa
+ 圣约翰斯|America/St_Johns|shengyuehansi syhs stjohns
+ 哈利法克斯|America/Halifax|halifakesi hlfks halifax
+ 布兰克萨布隆|America/Blanc-Sablon|bulankesabulong blksbl blancsablon
+ 雷索卢特|America/Resolute|leisuolute lslt resolute
+ 剑桥湾|America/Cambridge_Bay|jianqiaowan jqw cambridgebay
+泰国|taiguo tg thailand
+ 曼谷|Asia/Bangkok|mangu mg bangkok
+ 清迈|Asia/Bangkok|qingmai qm chiangmai
+ 普吉|Asia/Bangkok|puji pj phuket
+越南|yuenan yn vietnam
+ 河内|Asia/Ho_Chi_Minh|henei hn hanoi
+ 胡志明市|Asia/Ho_Chi_Minh|huzhimingshi hzms hochiminhcity saigon 西贡 xigong
+马来西亚|malaixiya mlxy malaysia
+ 吉隆坡|Asia/Kuala_Lumpur|jilongpo jlp kualalumpur
+印度尼西亚|yindunixiya ydnxy indonesia 印尼 yinni
+ 雅加达|Asia/Jakarta|yajiada yjd jakarta
+ 巴厘岛|Asia/Makassar|balidao bld bali
+ 查亚普拉|Asia/Jayapura|chayapula cypl jayapura
+菲律宾|feilvbin flb philippines
+ 马尼拉|Asia/Manila|manila mnl
+印度|yindu yd india
+ 新德里|Asia/Kolkata|xindeli xdl newdelhi
+ 孟买|Asia/Kolkata|mengmai mm mumbai
+ 班加罗尔|Asia/Kolkata|banjialuoer bjle bangalore
+ 加尔各答|Asia/Kolkata|jiaergeda jegd kolkata
+俄罗斯|eluosi els russia 俄国 eguo
+ 莫斯科|Europe/Moscow|mosike msk moscow
+ 圣彼得堡|Europe/Moscow|shengbidebao sbdb saintpetersburg
+ 萨马拉|Europe/Samara|samala sml samara
+ 海参崴|Asia/Vladivostok|haishenwai hsw vladivostok 符拉迪沃斯托克 fuladiwosituoke
+ 加里宁格勒|Europe/Kaliningrad|jialininggele jlngl kaliningrad
+ 叶卡捷琳堡|Asia/Yekaterinburg|yekajielinbao ykjlb yekaterinburg
+ 鄂木斯克|Asia/Omsk|emusike emsk omsk
+ 新西伯利亚|Asia/Novosibirsk|xinxiboliya xxbly novosibirsk
+ 伊尔库茨克|Asia/Irkutsk|yierkucike yekck irkutsk
+ 赤塔|Asia/Chita|chita ct
+ 马加丹|Asia/Magadan|majiadan mjd magadan
+ 堪察加|Asia/Kamchatka|kanchajia kcj kamchatka
+意大利|yidali ydl italy italia
+ 罗马|Europe/Rome|luoma lm rome
+ 米兰|Europe/Rome|milan ml
+西班牙|xibanya xby spain espana
+ 马德里|Europe/Madrid|madeli mdl madrid
+ 巴塞罗那|Europe/Madrid|basailuona bsln barcelona
+ 加那利|Atlantic/Canary|jianali jnl canaries
+瑞士|ruishi rs switzerland
+ 苏黎世|Europe/Zurich|sulishi sls zurich
+ 日内瓦|Europe/Zurich|rineiwa rnw geneva
+ 伯尔尼|Europe/Zurich|boerni ben bern
+荷兰|helan hl netherlands holland
+ 阿姆斯特丹|Europe/Amsterdam|amusitedan amstd amsterdam
+ 鹿特丹|Europe/Amsterdam|lutedan ltd rotterdam
+葡萄牙|putaoya pty portugal
+ 里斯本|Europe/Lisbon|lisiben lsb lisbon
+ 波尔图|Europe/Lisbon|boertu bet porto
+ 亚速尔群岛|Atlantic/Azores|yasuerqundao yseqd azores
+土耳其|tuerqi teq turkiye turkey
+ 伊斯坦布尔|Europe/Istanbul|yisitanbuer ystbe istanbul
+ 安卡拉|Europe/Istanbul|ankala akl ankara
+沙特阿拉伯|shatealabo stalb saudiarabia 沙特 shate
+ 利雅得|Asia/Riyadh|liyade lyd riyadh
+ 吉达|Asia/Riyadh|jida jd jeddah
+卡塔尔|kataer kte qatar
+ 多哈|Asia/Qatar|duoha dh doha
+墨西哥|moxige mxg mexico
+ 墨西哥城|America/Mexico_City|moxigecheng mxgc mexicocity
+ 坎昆|America/Cancun|kankun kk cancun
+ 瓜达拉哈拉|America/Mexico_City|guadalahala gdlhl guadalajara
+ 马塔莫罗斯|America/Matamoros|matamoluosi mtmls matamoros
+ 华雷斯城|America/Ciudad_Juarez|hualeisicheng hlsc ciudadjuarez
+ 马萨特兰|America/Mazatlan|masatelan mstl mazatlan
+ 蒂华纳|America/Tijuana|dihuana dhn tijuana
+阿根廷|agenting agt argentina
+ 布宜诺斯艾利斯|America/Argentina/Buenos_Aires|buyinuosiailisi bynsals buenosaires
+南非|nanfei nf southafrica
+ 约翰内斯堡|Africa/Johannesburg|yuehanneisibao yhnsb johannesburg
+ 布隆方丹|Africa/Johannesburg|bulongfangdan blfd bloemfontein
+ 比勒陀利亚|Africa/Johannesburg|biletuoliya bltly pretoria
+ 开普敦|Africa/Johannesburg|kaipudun kpd capetown
+埃及|aiji aj egypt
+ 开罗|Africa/Cairo|kailuo kl cairo
+新西兰|xinxilan xxl newzealand 纽西兰 niuxilan
+ 奥克兰|Pacific/Auckland|aokelan akl auckland
+ 惠灵顿|Pacific/Auckland|huilingdun hld wellington
+ 查塔姆|Pacific/Chatham|chatamu ctm chathamislands
+阿尔巴尼亚|aerbaniya aebny albania
+ 地拉那|Europe/Tirane|dilana dln tirana
+阿尔及利亚|aerjiliya aejly algeria
+ 阿尔及尔|Africa/Algiers|aerjier aeje algiers
+阿富汗|afuhan afh afghanistan
+ 喀布尔|Asia/Kabul|kabuer kbe kabul
+阿鲁巴|aluba alb aruba
+ 奥拉涅斯塔德|America/Aruba|aolaniesitade alnstd oranjestad
+阿曼|aman am oman
+ 马斯喀特|Asia/Muscat|masikate mskt muscat
+阿塞拜疆|asaibaijiang asbj azerbaijan
+ 巴库|Asia/Baku|baku bk
+埃塞俄比亚|aisaiebiya aseby ethiopia
+ 亚的斯亚贝巴|Africa/Addis_Ababa|yadesiyabeiba ydsybb addisababa
+爱尔兰|aierlan ael ireland
+ 都柏林|Europe/Dublin|doubolin dbl dublin
+爱沙尼亚|aishaniya asny estonia
+ 塔林|Europe/Tallinn|talin tl tallinn
+安道尔|andaoer ade andorra
+ 安道尔城|Europe/Andorra|andaoercheng adec andorralavella
+安哥拉|angela agl angola
+ 罗安达|Africa/Luanda|luoanda lad luanda
+安圭拉|anguila agl anguilla
+ 瓦利|America/Anguilla|wali wl thevalley
+安提瓜和巴布达|antiguahebabuda atghbbd antigua&barbuda
+ 圣约翰|America/Antigua|shengyuehan syh stjohns
+奥地利|aodili adl austria
+ 维也纳|Europe/Vienna|weiyena wyn vienna
+奥兰群岛|aolanqundao alqd alandislands
+ 玛丽港|Europe/Mariehamn|maligang mlg mariehamn
+巴巴多斯|babaduosi bbds barbados
+ 布里奇顿|America/Barbados|buliqidun blqd bridgetown
+巴布亚新几内亚|babuyaxinjineiya bbyxjny papuanewguinea
+ 莫尔斯比港|Pacific/Port_Moresby|moersibigang mesbg portmoresby
+ 布干维尔|Pacific/Bougainville|buganweier bgwe bougainville
+巴哈马|bahama bhm bahamas
+ 拿骚|America/Nassau|nasao ns nassau
+巴基斯坦|bajisitan bjst pakistan
+ 伊斯兰堡|Asia/Karachi|yisilanbao yslb islamabad
+ 卡拉奇|Asia/Karachi|kalaqi klq karachi
+巴拉圭|balagui blg paraguay
+ 亚松森|America/Asuncion|yasongsen yss asuncion
+巴勒斯坦|balesitan blst palestinianterritories
+ 拉姆安拉|Asia/Gaza|lamuanla lmal ramallah
+巴林|balin bl bahrain
+ 麦纳麦|Asia/Bahrain|mainamai mnm manama
+巴拿马|banama bnm panama
+ 巴拿马城|America/Panama|banamacheng bnmc panamacity
+白俄罗斯|baieluosi bels belarus
+ 明斯克|Europe/Minsk|mingsike msk minsk
+百慕大|baimuda bmd bermuda
+ 哈密尔顿|Atlantic/Bermuda|hamierdun hmed hamilton
+保加利亚|baojialiya bjly bulgaria
+ 索非亚|Europe/Sofia|suofeiya sfy sofia
+北马里亚纳群岛|beimaliyanaqundao bmlynqd northernmarianaislands
+ 塞班|Pacific/Saipan|saiban sb saipan
+北马其顿|beimaqidun bmqd northmacedonia macedonia
+ 斯科普里|Europe/Skopje|sikepuli skpl skopje
+贝宁|beining bn benin
+ 波多诺伏|Africa/Porto-Novo|boduonuofu bdnf portonovo
+比利时|bilishi bls belgium
+ 布鲁塞尔|Europe/Brussels|bulusaier blse brussels
+冰岛|bingdao bd iceland
+ 雷克雅未克|Atlantic/Reykjavik|leikeyaweike lkywk reykjavik
+波多黎各|boduolige bdlg puertorico
+ 圣胡安|America/Puerto_Rico|shenghuan sha sanjuan
+波兰|bolan bl poland
+ 华沙|Europe/Warsaw|huasha hs warsaw
+波斯尼亚和黑塞哥维那|bosiniyaheheisaigeweina bsnyhhsgwn bosnia&herzegovina
+ 萨拉热窝|Europe/Sarajevo|salarewo slrw sarajevo
+玻利维亚|boliweiya blwy bolivia
+ 拉巴斯|America/La_Paz|labasi lbs lapaz
+ 苏克雷|America/La_Paz|sukelei skl sucre
+伯利兹|bolizi blz belize
+ 贝尔墨邦|America/Belize|beiermobang bemb belmopan
+博茨瓦纳|bociwana bcwn botswana
+ 哈博罗内|Africa/Gaborone|haboluonei hbln gaborone
+不丹|budan bd bhutan
+ 廷布|Asia/Thimphu|tingbu tb thimphu
+布基纳法索|bujinafasuo bjnfs burkinafaso
+ 瓦加杜古|Africa/Ouagadougou|wajiadugu wjdg ouagadougou
+布隆迪|bulongdi bld burundi
+ 基特加|Africa/Bujumbura|jitejia jtj gitega
+朝鲜|chaoxian cx northkorea 北韩 north korea beihan
+ 平壤|Asia/Pyongyang|pingrang pr pyongyang
+赤道几内亚|chidaojineiya cdjny equatorialguinea
+ 马拉博|Africa/Malabo|malabo mlb
+丹麦|danmai dm denmark
+ 哥本哈根|Europe/Copenhagen|gebenhagen gbhg copenhagen
+东帝汶|dongdiwen ddw timorleste
+ 帝力|Asia/Dili|dili dl
+多哥|duoge dg togo
+ 洛美|Africa/Lome|luomei lm lome
+多米尼加共和国|duominijiagongheguo dmnjghg dominicanrepublic
+ 圣多明各|America/Santo_Domingo|shengduomingge sdmg santodomingo
+多米尼克|duominike dmnk dominica
+ 罗索|America/Dominica|luosuo ls roseau
+厄瓜多尔|eguaduoer egde ecuador
+ 基多|America/Guayaquil|jiduo jd quito
+ 瓜亚基尔|America/Guayaquil|guayajier gyje guayaquil
+ 科隆群岛|Pacific/Galapagos|kelongqundao klqd galapagosislands
+厄立特里亚|eliteliya eltly eritrea
+ 阿斯马拉|Africa/Asmara|asimala asml asmara
+法罗群岛|faluoqundao flqd faroeislands
+ 托尔斯港|Atlantic/Faroe|tuoersigang tesg torshavn
+法属波利尼西亚|fashubolinixiya fsblnxy frenchpolynesia
+ 帕皮提|Pacific/Tahiti|papiti ppt papeete
+ 马克萨斯|Pacific/Marquesas|makesasi mkss marquesasislands
+ 甘比尔|Pacific/Gambier|ganbier gbe gambier
+法属圭亚那|fashuguiyana fsgyn frenchguiana
+ 卡宴|America/Cayenne|kayan ky cayenne
+法属圣马丁|fashushengmading fssmd stmartin
+ 马里戈特|America/Marigot|maligete mlgt marigot
+梵蒂冈|fandigang fdg vaticancity
+ 梵蒂冈|Europe/Vatican|fandigang fdg vaticancity
+斐济|feiji fj fiji
+ 苏瓦|Pacific/Fiji|suwa sw suva
+芬兰|fenlan fl finland
+ 赫尔辛基|Europe/Helsinki|heerxinji hexj helsinki
+佛得角|fodejiao fdj capeverde
+ 普拉亚|Atlantic/Cape_Verde|pulaya ply praia
+福克兰群岛|fukelanqundao fklqd falklandislands
+ 斯坦利|Atlantic/Stanley|sitanli stl stanley
+冈比亚|gangbiya gby gambia
+ 班珠尔|Africa/Banjul|banzhuer bze banjul
+刚果（布）|gangguobu ggb congobrazzaville congo brazzaville
+ 布拉柴维尔|Africa/Brazzaville|bulachaiweier blcwe brazzaville
+刚果（金）|gangguojin ggj congokinshasa congo kinshasa
+ 金沙萨|Africa/Kinshasa|jinshasa jss kinshasa
+ 卢本巴希|Africa/Lubumbashi|lubenbaxi lbbx lubumbashi
+哥伦比亚|gelunbiya glby colombia
+ 波哥大|America/Bogota|bogeda bgd bogota
+哥斯达黎加|gesidalijia gsdlj costarica
+ 圣何塞|America/Costa_Rica|shenghesai shs sanjose
+格林纳达|gelinnada glnd grenada
+ 圣乔治|America/Grenada|shengqiaozhi sqz stgeorges
+格陵兰|gelinglan gll greenland
+ 努克|America/Nuuk|nuke nk nuuk
+ 丹马沙文|America/Danmarkshavn|danmashawen dmsw danmarkshavn
+ 图勒|America/Thule|tule tl thule
+格鲁吉亚|gelujiya gljy georgia
+ 第比利斯|Asia/Tbilisi|dibilisi dbls tbilisi
+根西岛|genxidao gxd guernsey
+ 圣彼得港|Europe/Guernsey|shengbidegang sbdg saintpeterport
+古巴|guba gb cuba
+ 哈瓦那|America/Havana|hawana hwn havana
+瓜德罗普|guadeluopu gdlp guadeloupe
+ 巴斯特尔|America/Guadeloupe|basiteer bste basseterre
+关岛|guandao gd guam
+ 阿加尼亚|Pacific/Guam|ajianiya ajny hagatna
+圭亚那|guiyana gyn guyana
+ 乔治敦|America/Guyana|qiaozhidun qzd georgetown
+哈萨克斯坦|hasakesitan hskst kazakhstan
+ 阿斯塔纳|Asia/Almaty|asitana astn astana
+ 阿拉木图|Asia/Almaty|alamutu almt almaty
+海地|haidi hd haiti
+ 太子港|America/Port-au-Prince|taizigang tzg portauprince
+荷属加勒比区|heshujialebiqu hsjlbq caribbeannetherlands
+ 克拉伦代克|America/Kralendijk|kelalundaike klldk kralendijk
+荷属圣马丁|heshushengmading hssmd sintmaarten
+ 菲利普斯堡|America/Lower_Princes|feilipusibao flpsb philipsburg
+黑山|heishan hs montenegro
+ 波德戈里察|Europe/Podgorica|bodegelicha bdglc podgorica
+洪都拉斯|hongdoulasi hdls honduras
+ 特古西加尔巴|America/Tegucigalpa|teguxijiaerba tgxjeb tegucigalpa
+基里巴斯|jilibasi jlbs kiribati
+ 南塔拉瓦|Pacific/Tarawa|nantalawa ntlw southtarawa
+ 基里地马地岛|Pacific/Kiritimati|jilidimadidao jldmdd kiritimati
+吉布提|jibuti jbt djibouti
+ 吉布提|Africa/Djibouti|jibuti jbt djibouti
+吉尔吉斯斯坦|jierjisisitan jejsst kyrgyzstan
+ 比什凯克|Asia/Bishkek|bishenkaike bskk bishkek
+几内亚|jineiya jny guinea
+ 科纳克里|Africa/Conakry|kenakeli knkl conakry
+几内亚比绍|jineiyabishao jnybs guineabissau
+ 比绍|Africa/Bissau|bishao bs bissau
+加纳|jiana jn ghana
+ 阿克拉|Africa/Accra|akela akl accra
+加蓬|jiapeng jp gabon
+ 利伯维尔|Africa/Libreville|liboweier lbwe libreville
+柬埔寨|jianpuzhai jpz cambodia
+ 金边|Asia/Phnom_Penh|jinbian jb phnompenh
+捷克|jieke jk czechia czech republic
+ 布拉格|Europe/Prague|bulage blg prague
+津巴布韦|jinbabuwei jbbw zimbabwe
+ 哈拉雷|Africa/Harare|halalei hll harare
+喀麦隆|kamailong kml cameroon
+ 雅温得|Africa/Douala|yawende ywd yaounde
+开曼群岛|kaimanqundao kmqd caymanislands
+ 乔治敦|America/Cayman|qiaozhidun qzd georgetown
+科科斯（基林）群岛|kekesijilinqundao kksjlqd cocos(keeling)islands
+ 西岛|Indian/Cocos|xidao xd westisland
+科摩罗|kemoluo kml comoros
+ 莫洛尼|Indian/Comoro|moluoni mln moroni
+科特迪瓦|ketediwa ktdw cotedivoire 象牙海岸 ivory coast xiangyahaian
+ 亚穆苏克罗|Africa/Abidjan|yamusukeluo ymskl yamoussoukro
+ 阿比让|Africa/Abidjan|abirang abr abidjan
+科威特|keweite kwt kuwait
+ 科威特城|Asia/Kuwait|keweitecheng kwtc kuwaitcity
+克罗地亚|keluodiya kldy croatia
+ 萨格勒布|Europe/Zagreb|sagelebu sglb zagreb
+肯尼亚|kenniya kny kenya
+ 内罗毕|Africa/Nairobi|neiluobi nlb nairobi
+库克群岛|kukequndao kkqd cookislands
+ 阿瓦鲁阿|Pacific/Rarotonga|awalua awla avarua
+库拉索|kulasuo kls curacao
+ 威廉斯塔德|America/Curacao|weiliansitade wlstd willemstad
+拉脱维亚|latuoweiya ltwy latvia
+ 里加|Europe/Riga|lijia lj riga
+莱索托|laisuotuo lst lesotho
+ 马塞卢|Africa/Maseru|masailu msl maseru
+老挝|laowo lw laos
+ 万象|Asia/Vientiane|wanxiang wx vientiane
+黎巴嫩|libanen lbn lebanon
+ 贝鲁特|Asia/Beirut|beilute blt beirut
+立陶宛|litaowan ltw lithuania
+ 维尔纽斯|Europe/Vilnius|weierniusi wens vilnius
+利比里亚|libiliya lbly liberia
+ 蒙罗维亚|Africa/Monrovia|mengluoweiya mlwy monrovia
+利比亚|libiya lby libya
+ 的黎波里|Africa/Tripoli|deliboli dlbl tripoli
+列支敦士登|liezhidunshideng lzdsd liechtenstein
+ 瓦杜兹|Europe/Vaduz|waduzi wdz vaduz
+留尼汪|liuniwang lnw reunion
+ 圣但尼|Indian/Reunion|shengdanni sdn saintdenis
+卢森堡|lusenbao lsb luxembourg
+ 卢森堡|Europe/Luxembourg|lusenbao lsb luxembourg
+卢旺达|luwangda lwd rwanda
+ 基加利|Africa/Kigali|jijiali jjl kigali
+罗马尼亚|luomaniya lmny romania
+ 布加勒斯特|Europe/Bucharest|bujialesite bjlst bucharest
+马达加斯加|madajiasijia mdjsj madagascar
+ 塔那那利佛|Indian/Antananarivo|tananalifo tnnlf antananarivo
+马恩岛|maendao med isleofman
+ 道格拉斯|Europe/Isle_of_Man|daogelasi dgls douglas
+马尔代夫|maerdaifu medf maldives
+ 马累|Indian/Maldives|malei ml male
+马耳他|maerta met malta
+ 瓦莱塔|Europe/Malta|walaita wlt valletta
+马拉维|malawei mlw malawi
+ 利隆圭|Africa/Blantyre|lilonggui llg lilongwe
+马里|mali ml
+ 巴马科|Africa/Bamako|bamake bmk bamako
+马绍尔群岛|mashaoerqundao mseqd marshallislands
+ 马朱罗|Pacific/Majuro|mazhuluo mzl majuro
+马提尼克|matinike mtnk martinique
+ 法兰西堡|America/Martinique|falanxibao flxb fortdefrance
+马约特|mayuete myt mayotte
+ 马穆楚|Indian/Mayotte|mamuchu mmc mamoudzou
+毛里求斯|maoliqiusi mlqs mauritius
+ 路易港|Indian/Mauritius|luyigang lyg portlouis
+毛里塔尼亚|maolitaniya mltny mauritania
+ 努瓦克肖特|Africa/Nouakchott|nuwakexiaote nwkxt nouakchott
+美属萨摩亚|meishusamoya mssmy americansamoa
+ 帕果帕果|Pacific/Pago_Pago|paguopaguo pgpg pagopago
+美属维尔京群岛|meishuweierjingqundao mswejqd usvirginislands
+ 夏洛特阿马利亚|America/St_Thomas|xialuoteamaliya xltamly charlotteamalie
+蒙古|menggu mg mongolia
+ 乌兰巴托|Asia/Ulaanbaatar|wulanbatuo wlbt ulaanbaatar
+ 科布多|Asia/Hovd|kebuduo kbd khovd
+蒙特塞拉特|mengtesailate mtslt montserrat
+ 布莱兹|America/Montserrat|bulaizi blz brades
+ 普利茅斯|America/Montserrat|pulimaosi plms plymouth
+孟加拉国|mengjialaguo mjlg bangladesh
+ 达卡|Asia/Dhaka|daka dk dhaka
+秘鲁|bilu bl peru
+ 利马|America/Lima|lima lm
+密克罗尼西亚|mikeluonixiya mklnxy micronesia
+ 帕利基尔|Pacific/Pohnpei|palijier plje palikir
+缅甸|miandian md myanmar(burma) burma
+ 内比都|Asia/Yangon|neibidou nbd naypyidaw
+ 仰光|Asia/Yangon|yangguang yg yangon
+摩尔多瓦|moerduowa medw moldova
+ 基希讷乌|Europe/Chisinau|jixinewu jxnw chisinau
+摩洛哥|moluoge mlg morocco
+ 拉巴特|Africa/Casablanca|labate lbt rabat
+ 卡萨布兰卡|Africa/Casablanca|kasabulanka ksblk casablanca
+摩纳哥|monage mng monaco
+ 摩纳哥|Europe/Monaco|monage mng monaco
+莫桑比克|mosangbike msbk mozambique
+ 马普托|Africa/Maputo|maputuo mpt maputo
+纳米比亚|namibiya nmby namibia
+ 温得和克|Africa/Windhoek|wendeheke wdhk windhoek
+南苏丹|nansudan nsd southsudan
+ 朱巴|Africa/Juba|zhuba zb juba
+瑙鲁|naolu nl nauru
+ 亚伦|Pacific/Nauru|yalun yl yaren
+尼加拉瓜|nijialagua njlg nicaragua
+ 马那瓜|America/Managua|managua mng
+尼泊尔|niboer nbe nepal
+ 加德满都|Asia/Kathmandu|jiademandou jdmd kathmandu
+尼日尔|nirier nre niger
+ 尼亚美|Africa/Niamey|niyamei nym niamey
+尼日利亚|niriliya nrly nigeria
+ 阿布贾|Africa/Lagos|abujia abj abuja
+ 拉各斯|Africa/Lagos|lagesi lgs lagos
+纽埃|niuai na niue
+ 阿洛菲|Pacific/Niue|aluofei alf alofi
+挪威|nuowei nw norway
+ 奥斯陆|Europe/Oslo|aosilu asl oslo
+诺福克岛|nuofukedao nfkd norfolkisland
+ 金斯敦|Pacific/Norfolk|jinsidun jsd kingston
+帕劳|palao pl palau
+ 恩吉鲁穆德|Pacific/Palau|enjilumude ejlmd ngerulmud
+皮特凯恩群岛|pitekaienqundao ptkeqd pitcairnislands
+ 亚当斯敦|Pacific/Pitcairn|yadangsidun ydsd adamstown
+瑞典|ruidian rd sweden
+ 斯德哥尔摩|Europe/Stockholm|sidegeermo sdgem stockholm
+萨尔瓦多|saerwaduo sewd elsalvador
+ 圣萨尔瓦多|America/El_Salvador|shengsaerwaduo ssewd sansalvador
+萨摩亚|samoya smy samoa
+ 阿皮亚|Pacific/Apia|apiya apy apia
+塞尔维亚|saierweiya sewy serbia
+ 贝尔格莱德|Europe/Belgrade|beiergelaide begld belgrade
+塞拉利昂|sailaliang slla sierraleone
+ 弗里敦|Africa/Freetown|fulidun fld freetown
+塞内加尔|saineijiaer snje senegal
+ 达喀尔|Africa/Dakar|dakaer dke dakar
+塞浦路斯|saipulusi spls cyprus
+ 尼科西亚|Asia/Nicosia|nikexiya nkxy nicosia
+塞舌尔|saisheer sse seychelles
+ 维多利亚|Indian/Mahe|weiduoliya wdly victoria
+圣巴泰勒米|shengbatailemi sbtlm stbarthelemy
+ 古斯塔维亚|America/St_Barthelemy|gusitaweiya gstwy gustavia
+圣诞岛|shengdandao sdd christmasisland
+ 飞鱼湾|Indian/Christmas|feiyuwan fyw flyingfishcove
+圣多美和普林西比|shengduomeihepulinxibi sdmhplxb saotome&principe
+ 圣多美|Africa/Sao_Tome|shengduomei sdm saotome
+圣赫勒拿|shenghelena shln sthelenaascension&tristandacunha
+ 詹姆斯敦|Atlantic/St_Helena|zhanmusidun zmsd jamestown
+圣基茨和尼维斯|shengjiciheniweisi sjchnws stkitts&nevis
+ 巴斯特尔|America/St_Kitts|basiteer bste basseterre
+圣卢西亚|shengluxiya slxy stlucia
+ 卡斯特里|America/St_Lucia|kasiteli kstl castries
+圣马力诺|shengmalinuo smln sanmarino
+ 圣马力诺|Europe/San_Marino|shengmalinuo smln sanmarino
+圣皮埃尔和密克隆群岛|shengpiaierhemikelongqundao spaehmklqd stpierre&miquelon
+ 圣皮埃尔|America/Miquelon|shengpiaier spae saintpierre
+圣文森特和格林纳丁斯|shengwensentehegelinnadingsi swsthglnds stvincent&grenadines
+ 金斯敦|America/St_Vincent|jinsidun jsd kingstown
+斯里兰卡|sililanka sllk srilanka
+ 科伦坡|Asia/Colombo|kelunpo klp colombo
+斯洛伐克|siluofake slfk slovakia
+ 布拉迪斯拉发|Europe/Bratislava|buladisilafa bldslf bratislava
+斯洛文尼亚|siluowenniya slwny slovenia
+ 卢布尔雅那|Europe/Ljubljana|lubueryana lbeyn ljubljana
+斯瓦尔巴和扬马延|siwaerbaheyangmayan swebhymy svalbard&janmayen
+ 朗伊尔城|Arctic/Longyearbyen|langyiercheng lyec longyearbyen
+斯威士兰|siweishilan swsl eswatini swaziland
+ 姆巴巴内|Africa/Mbabane|mubabanei mbbn mbabane
+ 洛班巴|Africa/Mbabane|luobanba lbb lobamba
+苏丹|sudan sd
+ 喀土穆|Africa/Khartoum|katumu ktm khartoum
+苏里南|sulinan sln suriname
+ 帕拉马里博|America/Paramaribo|palamalibo plmlb paramaribo
+所罗门群岛|suoluomenqundao slmqd solomonislands
+ 霍尼亚拉|Pacific/Guadalcanal|huoniyala hnyl honiara
+索马里|suomali sml somalia
+ 摩加迪休|Africa/Mogadishu|mojiadixiu mjdx mogadishu
+塔吉克斯坦|tajikesitan tjkst tajikistan
+ 杜尚别|Asia/Dushanbe|dushangbie dsb dushanbe
+坦桑尼亚|tansangniya tsny tanzania
+ 多多马|Africa/Dar_es_Salaam|duoduoma ddm dodoma
+ 达累斯萨拉姆|Africa/Dar_es_Salaam|daleisisalamu dlsslm daressalaam
+汤加|tangjia tj tonga
+ 努库阿洛法|Pacific/Tongatapu|nukualuofa nkalf nukualofa
+特克斯和凯科斯群岛|tekesihekaikesiqundao tkshkksqd turks&caicosislands
+ 科伯恩城|America/Grand_Turk|keboencheng kbec cockburntown
+特立尼达和多巴哥|telinidaheduobage tlndhdbg trinidad&tobago
+ 西班牙港|America/Port_of_Spain|xibanyagang xbyg portofspain
+突尼斯|tunisi tns tunisia
+ 突尼斯|Africa/Tunis|tunisi tns tunis
+图瓦卢|tuwalu twl tuvalu
+ 富纳富提|Pacific/Funafuti|funafuti fnft
+土库曼斯坦|tukumansitan tkmst turkmenistan
+ 阿什哈巴德|Asia/Ashgabat|ashenhabade ashbd ashgabat
+托克劳|tuokelao tkl tokelau
+ 法考福|Pacific/Fakaofo|fakaofu fkf fakaofo
+瓦利斯和富图纳|walisihefutuna wlshftn wallis&futuna
+ 马塔乌图|Pacific/Wallis|matawutu mtwt matautu
+瓦努阿图|wanuatu wnat vanuatu
+ 维拉港|Pacific/Efate|weilagang wlg portvila
+危地马拉|weidimala wdml guatemala
+ 危地马拉城|America/Guatemala|weidimalacheng wdmlc guatemalacity
+委内瑞拉|weineiruila wnrl venezuela
+ 卡拉卡斯|America/Caracas|kalakasi klks caracas
+文莱|wenlai wl brunei
+ 斯里巴加湾|Asia/Brunei|silibajiawan slbjw bandarseribegawan
+乌干达|wuganda wgd uganda
+ 坎帕拉|Africa/Kampala|kanpala kpl kampala
+乌克兰|wukelan wkl ukraine
+ 基辅|Europe/Kiev|jifu jf kyiv
+乌拉圭|wulagui wlg uruguay
+ 蒙得维的亚|America/Montevideo|mengdeweidiya mdwdy montevideo
+乌兹别克斯坦|wuzibiekesitan wzbkst uzbekistan
+ 塔什干|Asia/Tashkent|tashigan tsg tashkent
+西撒哈拉|xisahala xshl westernsahara
+ 阿尤恩|Africa/El_Aaiun|ayouen aye elaaiun
+希腊|xila xl greece
+ 雅典|Europe/Athens|yadian yd athens
+新喀里多尼亚|xinkaliduoniya xkldny newcaledonia
+ 努美阿|Pacific/Noumea|numeia nma noumea
+匈牙利|xiongyali xyl hungary
+ 布达佩斯|Europe/Budapest|budapeisi bdps budapest
+叙利亚|xuliya xly syria
+ 大马士革|Asia/Damascus|damashige dmsg damascus
+牙买加|yamaijia ymj jamaica
+ 金斯敦|America/Jamaica|jinsidun jsd kingston
+亚美尼亚|yameiniya ymny armenia
+ 埃里温|Asia/Yerevan|ailiwen alw yerevan
+也门|yemen ym
+ 萨那|Asia/Aden|sana sn sanaa
+ 亚丁|Asia/Aden|yading yd aden
+伊拉克|yilake ylk iraq
+ 巴格达|Asia/Baghdad|bageda bgd baghdad
+伊朗|yilang yl iran
+ 德黑兰|Asia/Tehran|deheilan dhl tehran
+以色列|yiselie ysl israel
+ 耶路撒冷|Asia/Jerusalem|yelusaleng ylsl jerusalem
+ 特拉维夫|Asia/Jerusalem|telaweifu tlwf telaviv
+英属维尔京群岛|yingshuweierjingqundao yswejqd britishvirginislands
+ 罗德城|America/Tortola|luodecheng ldc roadtown
+约旦|yuedan yd jordan
+ 安曼|Asia/Amman|anman am amman
+赞比亚|zanbiya zby zambia
+ 卢萨卡|Africa/Lusaka|lusaka lsk
+泽西岛|zexidao zxd jersey
+ 圣赫利尔|Europe/Jersey|shenghelier shle sainthelier
+乍得|zhade zd chad
+ 恩贾梅纳|Africa/Ndjamena|enjiameina ejmn ndjamena
+直布罗陀|zhibuluotuo zblt gibraltar
+ 直布罗陀|Europe/Gibraltar|zhibuluotuo zblt gibraltar
+智利|zhili zl chile
+ 圣地亚哥|America/Santiago|shengdiyage sdyg santiago
+ 科伊艾克|America/Coyhaique|keyiaike kyak coyhaique
+ 复活节岛|Pacific/Easter|fuhuojiedao fhjd easterisland
+中非共和国|zhongfeigongheguo zfghg centralafricanrepublic
+ 班吉|Africa/Bangui|banji bj bangui
+"""

@@ -1,0 +1,43 @@
+# 系统与编辑器
+.DS_Store
+*.swp
+
+# 编译产物、安装包
+*.app
+*.app.bak
+*.dmg
+*.pkg
+*.zip
+*.tar.gz
+*.tar.xz
+build/
+.build/
+DerivedData/
+node_modules/
+.wrangler/
+
+# 密钥、证书、数据库
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.cer
+*.mobileprovision
+*.db
+*.sqlite*
+relay.json
+ai-relay.json
+
+# 组件在本机生成的内容（含软件清单、任务名称等个人信息）
+*结果.txt
+TaskWidget/云端任务/
+闹钟记录.txt
+*-usage.json
+usage.json
+ai-refresh-request.json
+.ai-refresh-request.json.icloud
+trackedApplications*.plist
+geom.txt
+*-debug.txt
+debug.log

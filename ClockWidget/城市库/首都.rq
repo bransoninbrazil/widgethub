@@ -1,0 +1,4 @@
+SELECT ?iso ?cap ?zh ?hans ?cn ?en WHERE {
+ ?c wdt:P297 ?iso; p:P36 ?s. ?s ps:P36 ?cap; a wikibase:BestRank. FILTER NOT EXISTS{?s pq:P582 ?e}
+ OPTIONAL{?cap rdfs:label ?zh FILTER(lang(?zh)="zh")} OPTIONAL{?cap rdfs:label ?hans FILTER(lang(?hans)="zh-hans")}
+ OPTIONAL{?cap rdfs:label ?cn FILTER(lang(?cn)="zh-cn")} OPTIONAL{?cap rdfs:label ?en FILTER(lang(?en)="en")} }

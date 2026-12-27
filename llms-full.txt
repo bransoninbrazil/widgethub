@@ -1,0 +1,218 @@
+# WidgetHub
+
+> WidgetHub 是一套免费开源的 Mac 桌面组件，用一个桌面开关管理，自带 7 个组件。需要 macOS 26 或更新版本和 Apple 芯片。
+> English: WidgetHub is a free, open-source (AGPL-3.0) set of seven desktop widgets for Mac, managed from one on-screen switch. It requires macOS 26 or later on Apple silicon.
+
+本文件把 README、使用教程、常见问题和更新记录合在一起，方便 AI 一次读完。对应 3.5.6 版，更新于 2026-12-27。
+
+---
+
+来源：https://github.com/bransoninbrazil/widgethub/blob/main/README.md
+
+## WidgetHub
+
+WidgetHub 是一套免费开源的 Mac 桌面组件，用一个开关管理。自带 7 个组件：磁盘空间、AI 用量、世界时钟、状态栏图标管理、Claude IP 提醒、AI 完成提示和 CREADUCK-API 余额。
+
+- **适合谁**：想在桌面上直接看到磁盘、时间、AI 额度和任务进度的 Mac 用户。
+- **系统要求**：macOS 26 或更新版本，Apple 芯片。
+- **当前版本**：3.5.6。界面为简体中文。
+- **费用和许可**：免费，源代码以 AGPL-3.0 公开，附加的署名要求见 [NOTICE](https://github.com/bransoninbrazil/widgethub/blob/main/%E5%87%BA%E5%8E%82/WidgetHub/NOTICE)。
+- **开发者**：gitmefive。
+
+### 下载和安装
+
+1. 到 [Releases](https://github.com/bransoninbrazil/widgethub/releases/latest) 下载 `WidgetHub-版本号.dmg`。
+2. 打开 dmg，把 WidgetHub 拖进“应用程序”，再从“应用程序”里打开。
+3. 安装包目前没有 Apple 开发者签名和公证。第一次打开如果被 macOS 拦住，请到“系统设置 > 隐私与安全性”里点“仍要打开”。
+
+也可以[从源码编译](https://github.com/bransoninbrazil/widgethub/blob/main/docs/DEVELOPMENT.md)。
+
+### 自带的组件
+
+| 组件 | 做什么 | 需要什么 |
+|---|---|---|
+| [磁盘空间监测](https://github.com/bransoninbrazil/widgethub/blob/main/docs/TUTORIAL.md#磁盘空间监测) | 显示磁盘和内存用了多少 | 不用设置，不联网 |
+| [AI 用量](https://github.com/bransoninbrazil/widgethub/blob/main/docs/TUTORIAL.md#ai-用量) | 显示 Claude、Codex、Grok Bot、火山方舟、DeepSeek 的剩余额度或余额 | 部分要在组件里登录网站 |
+| [世界时钟](https://github.com/bransoninbrazil/widgethub/blob/main/docs/TUTORIAL.md#世界时钟) | 最多八个城市的时间 | 定位可选 |
+| [状态栏图标管理](https://github.com/bransoninbrazil/widgethub/blob/main/docs/TUTORIAL.md#状态栏图标管理) | 选择哪些图标显示在状态栏 | 授权一次 |
+| [Claude IP 地址提醒器](https://github.com/bransoninbrazil/widgethub/blob/main/docs/TUTORIAL.md#claude-ip-地址提醒器) | 对比上网的 IP 和访问 Claude 的 IP，变了就提醒 | 联网 |
+| [AI 完成提示](https://github.com/bransoninbrazil/widgethub/blob/main/docs/TUTORIAL.md#ai-完成提示) | 显示 AI 任务的进度，做完或等你回答时提醒 | 本机装有支持的 AI 工具 |
+| [CREADUCK-API 余额](https://github.com/bransoninbrazil/widgethub/blob/main/docs/TUTORIAL.md#creaduck-api-余额) | 显示 CreaDuck 剩余积分 | 装好并登录 CREADUCK-API |
+
+### 说明文件
+
+| 文件 | 给谁看 |
+|---|---|
+| [使用教程](https://github.com/bransoninbrazil/widgethub/blob/main/docs/TUTORIAL.md) | 第一次使用的人，每个组件都有一节 |
+| [常见问题](https://github.com/bransoninbrazil/widgethub/blob/main/docs/FAQ.md) | 遇到问题，或想先了解费用、系统要求和数据的人 |
+| [更新记录](https://github.com/bransoninbrazil/widgethub/blob/main/CHANGELOG.md) | 想知道每个版本改了什么的人 |
+| [llms.txt](https://github.com/bransoninbrazil/widgethub/blob/main/llms.txt) | AI 助手和 AI 搜索，集中列出准确信息 |
+| [llms-full.txt](https://github.com/bransoninbrazil/widgethub/blob/main/llms-full.txt) | AI 助手，全部说明合成一个文件 |
+| [AGENTS.md](https://github.com/bransoninbrazil/widgethub/blob/main/AGENTS.md) | 帮忙改代码的 AI |
+| [开发说明](https://github.com/bransoninbrazil/widgethub/blob/main/docs/DEVELOPMENT.md) | 编译和修改代码的人 |
+| [组件标准](https://github.com/bransoninbrazil/widgethub/blob/main/Shared/%E7%BB%84%E4%BB%B6%E6%A0%87%E5%87%86.md)、[组件格式](https://github.com/bransoninbrazil/widgethub/blob/main/Shared/%E7%BB%84%E4%BB%B6%E6%A0%BC%E5%BC%8F.md) | 想做新组件的人 |
+
+### In English
+
+WidgetHub is a free, open-source (AGPL-3.0) set of desktop widgets for Mac, managed from one on-screen switch. It includes disk and memory usage, AI usage limits, a world clock, a menu bar icon manager, a Claude IP monitor, AI task alerts, and a CreaDuck credit balance. It requires macOS 26 or later on Apple silicon. The interface is in Simplified Chinese.
+
+### 许可
+
+AGPL-3.0，全文见 [LICENSE](https://github.com/bransoninbrazil/widgethub/blob/main/LICENSE)。第三方代码：Barback（MIT）、Zstandard（BSD-3-Clause）。
+
+---
+
+来源：https://github.com/bransoninbrazil/widgethub/blob/main/docs/TUTORIAL.md
+
+## WidgetHub 使用教程
+
+适用版本：3.5.6。需要 macOS 26 或更新版本、Apple 芯片的 Mac。
+
+### 一、安装和第一次打开
+
+1. 打开 dmg，把 WidgetHub 拖进“应用程序”。不要直接在 dmg 里运行。
+2. 从“应用程序”里打开它。如果 macOS 拦住，到“系统设置 > 隐私与安全性”里点“仍要打开”。
+3. 看过协议后点“同意并开始”。
+4. 桌面上出现 WidgetHub 开关。点旁边的齿轮，在设置里给想要的组件点“打开”。
+
+WidgetHub 会开机自动打开，不需要的话可以在设置里关掉。
+
+### 二、桌面开关怎么用
+
+| 想做什么 | 怎么做 |
+|---|---|
+| 收起或恢复全部组件 | 点电源圆环 |
+| 显示或隐藏某个组件 | 点右上角的方格图标，在弹出的气泡框里点它的圆按钮 |
+| 选择气泡框里有哪些组件 | 点齿轮打开设置，点组件旁边的“打开”或“关闭” |
+| 移动组件 | 长按约半秒，拿起后拖动，松手会自动对齐，不会压住别的组件 |
+| 某个组件的更多选项 | 右键点那个组件 |
+| 全部退出 | 右键点开关，选“退出 WidgetHub 和全部组件” |
+
+齿轮上有白点，表示有新组件等你确认。
+
+### 三、每个组件怎么用
+
+#### 磁盘空间监测
+
+显示磁盘已用、可用空间，应用程序占多少，以及内存用量。打开就能用，不联网。右键可以立即刷新，或打开系统的储存空间设置。
+
+#### AI 用量
+
+显示各家 AI 还剩多少额度，以及多久后重置。
+
+1. Codex 和 Grok Bot 自动读取本机记录，不用登录。没有数字时，先用一次那个软件。
+2. Claude、火山方舟、火山引擎余额和 DeepSeek 需要登录。在 WidgetHub 设置里点“AI 用量”旁的“一键配置”，会依次打开登录页，你登录好一个，它自动开下一个，不需要的可以跳过。
+3. 不想看的可以从组件里移除，以后在右下角的齿轮里恢复。
+
+登录信息只存在你的电脑上，读取用量不消耗 AI 额度。想在 iPhone 上看，右键打开“同步到 iPhone”，数据会经过你自己的 iCloud 云盘，手机上还要安装 Scriptable，步骤见[开发说明](https://github.com/bransoninbrazil/widgethub/blob/main/docs/DEVELOPMENT.md)。
+
+#### 世界时钟
+
+最多显示八个城市。
+
+1. 右键选“选择城市…”。
+2. 搜索国家或城市，中文、拼音和英文都可以，点一下添加。
+3. 上下拖动调整顺序，第一个是主城市。也可以按时差排序。
+
+点“更新”会用一次定位找到你所在的城市，并检查电脑时间准不准。不允许定位也能用，会按电脑的时区显示。
+
+#### 状态栏图标管理
+
+选择哪些软件的图标显示在屏幕顶部的状态栏。
+
+1. 第一次使用时点授权。弹出的窗口已经选中正确的文件，直接点“授权”。
+2. 点软件切换显示或隐藏。
+3. 右键把常用软件“设为常用”，之后点“只留常用”可以一次隐藏其他图标。
+
+改乱了，右键选“恢复到最初状态”。
+
+#### Claude IP 地址提醒器
+
+同时显示你平时上网的 IP（主 IP）和访问 Claude 时的 IP，以及所在国家，并标明两者是否一致。使用代理或分流时，可以一眼看出 Claude 走的是哪条线路。
+
+- 右键可以选择：IP 一变就提醒、换了国家才提醒，或不提醒。
+- 点 IP 可以复制。
+
+它会定时访问 Cloudflare 和 claude.ai 来查询 IP，不登录，也不读取对话。它只负责显示和提醒，不会更改你的网络。
+
+#### AI 完成提示
+
+显示 AI 任务是进行中、已完成还是在等你回答，做完时弹窗并响铃。
+
+- **支持**：Claude Code、Codex、OpenMausBot、DeepSeek Harness、Grok 命令行、WorkBuddy。其中 WorkBuddy 只在做完时提醒，等你回答时不提醒。
+- **选择监控哪些**：在 WidgetHub 设置里点“AI 完成提示”旁的“管理”，勾选即可。
+- **重要任务**：标为“重点关注”，完成时会用另一种声音。
+- **声音**：可以静音，静音后仍会弹窗。
+
+它只读取本机的任务记录，不联网，也不修改这些记录。只在网页里运行的 AI 对话，它读不到进度。
+
+#### CREADUCK-API 余额
+
+显示 CreaDuck 账户的剩余积分。需要先安装 [CREADUCK-API](https://github.com/bransoninbrazil/creaduck-api-releases) 并登录，没装时组件会提示你安装。积分不足时会变色，点一下可以充值。
+
+### 四、安装更多组件
+
+1. 在 CREADUCK-API 的 gitmefive 商城下载组件，或把组件的 `.app` 放进“资源库 > Application Support > WidgetHub > Widgets”文件夹。
+2. 在 WidgetHub 设置里点新组件旁的“使用…”，确认后就会出现在桌面上。
+
+组件是会在你的 Mac 上运行的程序，请只用你信任的来源。
+
+### 常见问题
+
+见[常见问题](https://github.com/bransoninbrazil/widgethub/blob/main/docs/FAQ.md)。
+
+---
+
+来源：https://github.com/bransoninbrazil/widgethub/blob/main/docs/FAQ.md
+
+## WidgetHub 常见问题
+
+适用版本：3.5.6。一步一步的用法见[使用教程](https://github.com/bransoninbrazil/widgethub/blob/main/docs/TUTORIAL.md)。
+
+### WidgetHub 是什么？
+
+WidgetHub 是一套免费开源的 Mac 桌面组件，用一个桌面开关管理。它自带磁盘空间、AI 用量、世界时钟、状态栏图标管理、Claude IP 提醒、AI 完成提示和 CREADUCK-API 余额 7 个组件，需要 macOS 26 或更新版本和 Apple 芯片。
+
+### WidgetHub 收费吗？
+
+不收费。源代码以 AGPL-3.0 公开，附加的署名要求见仓库里的 NOTICE。
+
+### WidgetHub 能显示哪些 AI 的用量？
+
+能显示 Claude、Codex、Grok Bot 和火山方舟的剩余额度，以及火山引擎和 DeepSeek 的余额。Codex 和 Grok Bot 读取本机记录，其他要在组件里登录。读取用量不消耗 AI 额度。
+
+### Intel 芯片的 Mac 或 Windows 能用 WidgetHub 吗？
+
+不能。WidgetHub 只支持 Apple 芯片和 macOS 26 或更新版本。
+
+### 打开后桌面上没有组件？
+
+第一次使用时组件都是关着的，在设置里打开想要的。如果之前打开过，点一下电源圆环，可能是全部收起了。
+
+### 系统小组件里找不到它们？
+
+WidgetHub 的组件不在 macOS 的“编辑小组件”里，由 WidgetHub 自己显示和管理。
+
+### 会拖慢电脑或上传资料吗？
+
+磁盘空间监测、状态栏图标管理和 AI 完成提示不联网。其他组件只为显示自己的内容联网。带有的广告模块目前关着，不联网，也不显示广告。
+
+### 怎么卸载？
+
+右键点开关，选“退出 WidgetHub 和全部组件”，再把 WidgetHub 拖进废纸篓。设置留在“资源库 > Application Support > WidgetHub”，不需要可以一起删除。
+
+---
+
+还有问题，请写信到 business@creaduck.com。
+
+---
+
+来源：https://github.com/bransoninbrazil/widgethub/blob/main/CHANGELOG.md
+
+## WidgetHub 更新记录
+
+这里记录公开发布的版本，新版本写在最上面。
+
+### 3.5.6
+
+第一个公开源代码的版本，自带磁盘空间监测、AI 用量、世界时钟、状态栏图标管理、Claude IP 地址提醒器、AI 完成提示和 CREADUCK-API 余额 7 个组件。

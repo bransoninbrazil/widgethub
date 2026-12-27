@@ -1,0 +1,59 @@
+# WidgetHub
+
+> WidgetHub 是一套免费开源的 Mac 桌面组件，用一个桌面开关管理，自带磁盘空间、AI 用量、世界时钟、状态栏图标管理、Claude IP 提醒、AI 完成提示和 CREADUCK-API 余额 7 个组件。需要 macOS 26 或更新版本和 Apple 芯片。
+> English: WidgetHub is a free, open-source (AGPL-3.0) set of seven desktop widgets for Mac, managed from one on-screen switch. It requires macOS 26 or later on Apple silicon.
+
+本文件对应 3.5.6 版，更新于 2026-12-27。
+
+**基本信息**
+
+- 开发者：gitmefive
+- 平台：只有 Mac，需要 macOS 26 或更新版本、Apple 芯片
+- 界面语言：简体中文
+- 价格：免费
+- 许可：AGPL-3.0，附加署名要求见 `出厂/WidgetHub/NOTICE`
+- 技术：Swift 和 SwiftUI，编译不需要第三方包
+- 签名：没有 Apple 开发者签名和公证，第一次打开需要在“系统设置 > 隐私与安全性”里点“仍要打开”
+- 联系：business@creaduck.com
+
+**自带的组件**
+
+- 磁盘空间监测（Disk and memory）：磁盘已用和可用空间、应用程序大小、内存用量。不联网
+- AI 用量（AI usage limits）：Claude、Codex、Grok Bot、火山方舟的额度，火山引擎和 DeepSeek 的余额。Codex 和 Grok Bot 读本机记录，其他要在组件里登录
+- 世界时钟（World clock）：最多八个城市，支持中文、拼音、英文搜索，可按时差排序
+- 状态栏图标管理（Menu bar icon manager）：显示或隐藏状态栏图标，一键只留常用。不联网
+- Claude IP 地址提醒器（Claude IP monitor）：对比上网 IP 和访问 Claude 的 IP，变化时提醒。不登录 Claude，不更改网络
+- AI 完成提示（AI task alerts）：Claude Code、Codex、OpenMausBot、DeepSeek Harness、Grok 命令行、WorkBuddy 的任务进度和完成提醒。只读本机记录，不联网
+- CREADUCK-API 余额（CreaDuck credit balance）：需要安装并登录 CREADUCK-API
+
+**使用要点**
+
+- 第一次打开时组件都是关着的，在设置里打开
+- 电源圆环收起或恢复全部组件，方格图标单独显示或隐藏某一个
+- 长按组件约半秒可以拖动，松手自动对齐
+
+**容易混淆的地方**
+
+- 这些组件不是 macOS 自带的小组件，不在“编辑小组件”里
+- 组件不能单独运行，都由 WidgetHub 管理
+- AI 用量和 AI 完成提示只显示信息，本身不提供 AI 功能
+- AI 完成提示读不到只在网页里运行的对话
+
+## 文档
+
+- [README](https://raw.githubusercontent.com/bransoninbrazil/widgethub/main/README.md): 介绍、下载和组件一览
+- [使用教程](https://raw.githubusercontent.com/bransoninbrazil/widgethub/main/docs/TUTORIAL.md): 安装、桌面开关、7 个组件的用法
+- [常见问题](https://raw.githubusercontent.com/bransoninbrazil/widgethub/main/docs/FAQ.md): 费用、系统要求、联网和卸载
+- [更新记录](https://raw.githubusercontent.com/bransoninbrazil/widgethub/main/CHANGELOG.md): 每个公开版本的改动
+- [全部说明](https://raw.githubusercontent.com/bransoninbrazil/widgethub/main/llms-full.txt): README、教程、常见问题和更新记录合成的一个文件
+- [开发说明](https://raw.githubusercontent.com/bransoninbrazil/widgethub/main/docs/DEVELOPMENT.md): 目录、编译、打包和 iPhone 同步
+
+## 下载
+
+- [最新版本](https://github.com/bransoninbrazil/widgethub/releases/latest): dmg 安装包
+
+## Optional
+
+- [组件标准](https://raw.githubusercontent.com/bransoninbrazil/widgethub/main/Shared/组件标准.md): 做新组件的外观和窗口要求
+- [组件格式](https://raw.githubusercontent.com/bransoninbrazil/widgethub/main/Shared/组件格式.md): 单独发布的组件要符合的格式
+- [AI 编程说明](https://raw.githubusercontent.com/bransoninbrazil/widgethub/main/AGENTS.md): 编译、目录和规则

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>软件权限与数据说明</title><style>:root{color-scheme:light dark}*{box-sizing:border-box}
+body{margin:0;font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1d1d1f;background:#fff}
+main,nav{max-width:760px;margin:0 auto;padding:24px 20px}nav{font-size:14px;padding-bottom:0}nav a{margin-right:14px;display:inline-block}
+h1{font-size:28px;line-height:1.3}h2{font-size:20px;margin-top:36px}a{color:#0a58ca}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{border:1px solid #d0d0d5;padding:8px 10px;text-align:left;vertical-align:top}th{background:#f5f5f7}
+@media(prefers-color-scheme:dark){body{color:#f0f0f2;background:#161618}a{color:#7db4ff}th{background:#26262a}th,td{border-color:#45454b}}</style></head>
+<body><nav><a href="privacy.html">隐私政策</a><a href="terms.html">用户服务协议</a><a href="refund.html">付费与退款规则</a><a href="ai-policy.html">AI 使用规范</a><a href="creachat.html">CreaChat 专项条款</a><a href="software.html">软件权限与数据说明</a><a href="content.html">内容与评价规则</a><a href="license.html">许可与署名说明</a></nav><main><h1 id="软件权限与数据说明">软件权限与数据说明</h1>
+<p>版本：内测版 0.1　更新日期：2026-12-26</p>
+<p>运营者：广州小黄鸭广告策划有限公司。这份说明列出每个软件需要什么权限、在你的电脑上保存什么、会把什么发出去。系统权限都可以在“系统设置
+› 隐私与安全性”里随时关闭。</p>
+<div class="t"><table>
+
+
+
+
+
+
+<thead>
+<tr class="header">
+<th>软件</th>
+<th>需要的权限</th>
+<th>存在你电脑上的</th>
+<th>会发出去的</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CREADUCK-API</td>
+<td>联网、开机启动（可关）</td>
+<td>登录密钥、设置、余额缓存、软件登记和打开次数</td>
+<td>登录、余额、商城和下载请求，发给我们的服务器</td>
+</tr>
+<tr class="even">
+<td>EVERYAI</td>
+<td>辅助功能、麦克风、语音识别</td>
+<td>密钥、设置、词库、<strong>运行日志（可能含你说过的话）</strong></td>
+<td>要 AI
+处理的文字、选中的文字和相关输入框内容；使用云端识别时还有录音</td>
+</tr>
+<tr class="odd">
+<td>Olá 翻译</td>
+<td>麦克风、屏幕录制（用于取得系统声音）</td>
+<td>设置、密钥、词库；翻译记录和录音，默认在“文稿/Olá 翻译记录”</td>
+<td>语音和要翻译的文字</td>
+</tr>
+<tr class="even">
+<td>Just Edit It</td>
+<td>读写你选择的图片和文件夹</td>
+<td>登录密钥、作品和版本记录，默认在“文稿/Just Edit It”</td>
+<td>要修改的图片和你的文字要求</td>
+</tr>
+<tr class="odd">
+<td>AI 访达</td>
+<td>读取你选定的文件夹；麦克风（只在语音通话时用）</td>
+<td>设置、登录密钥、归类和扫描记录、对话记录，在“资源库 › Application
+Support › AI访达”</td>
+<td>用 AI 对话或语音通话时才发送，见下方说明</td>
+</tr>
+<tr class="even">
+<td>WidgetHub 和组件</td>
+<td>桌面显示、开机启动（可关）；世界时钟可用定位；状态栏图标管理需要你授权读写系统的状态栏名单</td>
+<td>设置、城市列表、用量和余额缓存、状态栏名单备份</td>
+<td>见下方说明</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="几点单独说明">几点单独说明</h2>
+<ul>
+<li><strong>安装包核对</strong>：每款软件会在本机写一份登记文件
+<code>~/Library/Application Support/CreaDuck/apps/&lt;软件编号&gt;.charter.json</code>。连接我们的服务器时，会带上软件编号、版本和校验码（章程指纹），用来核对是不是官方安装包。这些信息不含你的文件或输入内容。</li>
+<li><strong>同意记录</strong>：首次打开时你的同意时间和文件版本记在本机。</li>
+<li><strong>EVERYAI
+读取输入框</strong>：为了改写或推荐功能，它通过辅助功能读取当前输入框的文字和软件名称。写回结果时会短暂使用剪贴板，然后还原。请不要在密码框里使用。</li>
+<li><strong>EVERYAI 的日志</strong>在
+<code>~/Library/Logs/EVERYAI.log</code>，只存在你的电脑上，可以随时删除。</li>
+<li><strong>词库</strong>：你同意后，EVERYAI 和 Olá
+可以读取本机搜狗输入法的用户词库，用来纠正同音字。纠错时，相关词语可能随请求发给模型。</li>
+<li><strong>Olá 录音</strong>：请先征得在场的人同意。</li>
+<li><strong>AI
+访达整理文件</strong>：只读扫描你选定的文件夹。归类、改名和放进回收箱都只是软件里的记录，不改动原文件。只有“彻底删除”会删掉原文件，而且只能由你本人点确认，AI
+不能执行。</li>
+<li><strong>AI 访达的 AI 对话</strong>：可以用
+CreaDuck，也可以用你电脑上已登录的 Claude 或
+ChatGPT，后两种适用它们各自的隐私政策。
+<ul>
+<li>选 Claude 时，文件名、所在文件夹和 AI 需要查看的文件内容会发给
+Claude。识别出是密码或密钥的文件不会给 AI 读。</li>
+<li>选 CreaDuck 或 ChatGPT
+时，只发送你在对话里打的字或说的话，不发送文件名和文件内容，除非你自己写进去。</li>
+<li>你把 AI 访达的钥匙交给其他 AI
+软件后，那个软件也能读取文件名和内容。</li>
+</ul></li>
+<li><strong>AI
+访达的语音通话</strong>：选“本机语音”时，声音留在你的电脑上。选“CreaDuck
+语音”时，你说的话和要朗读的文字会发给我们和语音供应商，朗读的文字里可能有文件名。听写出来的话会交给你选的
+AI 对话。</li>
+<li><strong>AI 访达的 Skydive
+附加功能</strong>：由你自己决定是否开启，在 ChatGPT
+桌面软件里运行。开启后 ChatGPT
+能看到你的整个屏幕，打开麦克风时还会听到声音，适用 ChatGPT
+的隐私政策。</li>
+<li><strong>使用你自己的密钥</strong>：如果你在软件里填了其他服务商的密钥，内容会直接发给那家服务商，适用它的隐私政策。</li>
+</ul>
+<h2 id="widgethub-里的组件">WidgetHub 里的组件</h2>
+<ul>
+<li><strong>WidgetHub</strong>：管理下面这些组件。你在 WidgetHub
+里同意法律文件后，里面的组件不再逐个询问。需要下载或更新 CREADUCK-API
+时，会连接我们的服务器。</li>
+<li><strong>世界时钟</strong>：只在你点“更新”时联网。它会用一次系统定位，把位置交给苹果的地图服务查出所在城市，并向苹果的服务器对时。位置不发给我们。不允许定位也能用，会按电脑的时区显示。城市列表只存在本机。</li>
+<li><strong>磁盘空间监测</strong>：读取本机磁盘和内存的用量，以及“应用程序”文件夹的总大小，不联网。</li>
+<li><strong>状态栏图标管理</strong>：读取系统记录的状态栏图标名单，并按你的选择修改哪些图标显示。需要你在弹出的窗口里授权访问这份名单。它会在本机保存名单的备份，不联网。</li>
+<li><strong>CREADUCK-API 余额</strong>：读取 CREADUCK-API
+存在本机的登录密钥，每分钟向我们的服务器查一次积分。账号邮箱、积分和订阅状态缓存在本机。</li>
+<li><strong>AI 用量</strong>：你在组件自己的窗口里登录 Claude、ChatGPT
+等网站，登录信息只存在你的电脑上，用来读取你自己的用量。这些网站可能有自己的使用限制，请自行了解。为了在
+iPhone 上显示，它会把用量数据写进你自己的 iCloud
+云盘；如果你自己填了云端中转地址，也会发到那个地址。</li>
+<li><strong>AI 完成提示</strong>：读取本机 Codex、Claude
+等工具的会话记录文件，判断任务是否完成，不上传内容。</li>
+<li><strong>Claude IP 地址提醒器</strong>（尚未上架）：定时访问
+Cloudflare 和 claude.ai，查询你当前的对外 IP
+地址。它不登录，也不读取对话。这两个网站会看到你的 IP 地址。</li>
+<li><strong>广告模块</strong>：组件里带有广告模块，目前关着，不联网，也不显示广告。</li>
+</ul>
+<h2 id="彻底删除">彻底删除</h2>
+<p>把软件移到废纸篓后，设置和记录可能还留在“资源库 › Application
+Support”和“文稿”里，需要一并删除。服务器上的账号数据请发邮件到
+<a href="mailto:business@creaduck.com">business@creaduck.com</a> 删除。</p>
+</main></body></html>

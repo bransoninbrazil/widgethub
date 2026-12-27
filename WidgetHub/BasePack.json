@@ -1,0 +1,60 @@
+{
+  "id": "base",
+  "name": "基础组件包",
+  "creator": "gitmefive",
+  "widgets": [
+    {
+      "id": "storage", "name": "磁盘空间监测", "symbol": "internaldrive",
+      "summary": "磁盘和内存用了多少",
+      "bundleID": "local.storagewidget", "version": "1.2.3", "app": "StorageWidget",
+      "sources": ["StorageWidget/main.swift"]
+    },
+    {
+      "id": "aiusage", "name": "AI 用量", "symbol": "sparkles",
+      "summary": "Claude、Codex、Grok 等还剩多少额度",
+      "bundleID": "local.aiusagewidget", "version": "3.2.6", "app": "AIUsageWidget",
+      "editNotification": "local.aiusagewidget.edit", "setupNotification": "local.aiusagewidget.setup",
+      "sources": ["AIUsageWidget/main.swift", "AIUsageWidget/ClaudeWeb.swift", "AIUsageWidget/WebSources.swift", "AIUsageWidget/PhoneSync.swift", "AIUsageWidget/Relay.swift", "AIUsageWidget/Setup.swift"],
+      "resources": ["AIUsageWidget/AI用量.js"]
+    },
+    {
+      "id": "clock", "name": "世界时钟", "symbol": "globe",
+      "summary": "最多八个城市的时间，城市自己选",
+      "bundleID": "local.clockwidget", "version": "3.5.6", "app": "ClockWidget",
+      "editNotification": "local.clockwidget.edit",
+      "sources": ["ClockWidget/main.swift", "ClockWidget/Cities.swift", "ClockWidget/CityData.swift", "ClockWidget/ClockView.swift", "ClockWidget/Update.swift", "Shared/WidgetStyle.swift"],
+      "plist": {"NSLocationUsageDescription": "用来找出你现在所在的城市，只在你点“更新”时查一次。", "NSLocationWhenInUseUsageDescription": "用来找出你现在所在的城市，只在你点“更新”时查一次。"}
+    },
+    {
+      "id": "menubar", "name": "状态栏图标管理", "symbol": "menubar.rectangle",
+      "summary": "选择哪些图标显示在状态栏",
+      "bundleID": "local.menubarwidget", "version": "1.2.3", "app": "MenuBarWidget",
+      "sources": ["MenuBarWidget/main.swift", "Shared/WidgetStyle.swift"],
+      "resources": ["MenuBarWidget/LICENSE-Barback.txt"],
+      "thirdParty": [{"name": "Barback", "license": "MIT"}]
+    },
+    {
+      "id": "ip", "name": "Claude IP 地址提醒器", "symbol": "network",
+      "summary": "现在上网和 Claude 用的 IP，变了就提醒",
+      "bundleID": "local.ipwidget", "version": "1.4.3", "app": "IPWidget",
+      "sources": ["IPWidget/main.swift", "IPWidget/Lookup.swift", "IPWidget/Card.swift", "IPWidget/IPCard.swift", "Shared/WidgetStyle.swift"],
+      "plist": {"NSAppTransportSecurity": {"NSAllowsArbitraryLoads": true}}
+    },
+    {
+      "id": "tasks", "name": "AI 完成提示", "symbol": "checklist",
+      "summary": "AI 任务的进度，做完时提醒",
+      "bundleID": "local.taskwidget", "version": "3.3.6", "app": "TaskWidget",
+      "editNotification": "local.taskwidget.edit", "editTitle": "管理",
+      "sources": ["TaskWidget/main.swift", "TaskWidget/Sources.swift", "TaskWidget/Names.swift", "TaskWidget/MoreSources.swift", "TaskWidget/Manage.swift", "TaskWidget/zstd/zstd-decode.c", "Shared/WidgetStyle.swift"],
+      "resources": ["TaskWidget/zstd/LICENSE-zstd.txt"],
+      "thirdParty": [{"name": "Zstandard", "license": "BSD-3-Clause"}]
+    },
+    {
+      "id": "balance", "name": "CREADUCK-API 余额", "symbol": "creditcard",
+      "summary": "CreaDuck 剩余积分，登录需要 CREADUCK-API",
+      "bundleID": "com.creaduck.widget", "version": "3.2.6", "app": "CreaDuckWidget",
+      "sources": ["CreaDuckWidget/main.swift", "CreaDuckWidget/BalanceTile.swift", "CreaDuckWidget/CDShared.swift", "CreaDuckWidget/Support.swift", "CreaDuckWidget/LowBalance.swift", "CreaDuckWidget/CDK/CreaDuckKit.swift", "CreaDuckWidget/CDK/CreaDuckKitUI.swift", "Shared/Modules/Induction.swift"],
+      "resources": ["CreaDuckWidget/Assets"]
+    }
+  ]
+}
